@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import tfar.giftdropcurios.*;
@@ -16,13 +17,14 @@ import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 public class ClientEvents {
     @SubscribeEvent
     public static void clientSetup(final FMLClientSetupEvent evt) {
+        CuriosRendererRegistry.register(GiftDropModItems.ELF_HEADBAND_HELMET.get(), () ->
+                new GiftDropCurioRenderer(() -> Models.elfHead, new ResourceLocation(GiftDropModItems.ELF_HEADBAND_HELMET.get().getArmorTexture(ItemStack.EMPTY, null,
+                        EquipmentSlot.HEAD, "layer1"))));
     }
 
     @SubscribeEvent
     public static void modelLayers(EntityRenderersEvent.AddLayers event) {
         Models.modelEvent(event);
-        CuriosRendererRegistry.register(GiftDropModItems.ELF_HEADBAND_HELMET.get(), () ->
-                new GiftDropCurioRenderer(Models.elfHead, new ResourceLocation(GiftDropModItems.ELF_HEADBAND_HELMET.get().getArmorTexture(ItemStack.EMPTY, null,
-                        EquipmentSlot.HEAD, "layer1"))));
+
     }
 }

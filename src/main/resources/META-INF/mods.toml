@@ -65,5 +65,5 @@ side = "BOTH"
 modId = "curios"
 mandatory = true
 versionRange = "[5.0.0,)"
-ordering = "AFTER"
+ordering = "BEFORE"
 side = "BOTH"

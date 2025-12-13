@@ -24,6 +24,6 @@ public class GiftDropCurios {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        CuriosItems.ALL_ITEMS.forEach(vanityArmorItem -> CuriosApi.registerCurio(vanityArmorItem,new GiftDropCurio()));
+        CuriosItems.HEAD_ITEMS.forEach(vanityArmorItem -> CuriosApi.registerCurio(vanityArmorItem,new GiftDropCurio()));
     }
 }

@@ -24,7 +24,7 @@ public class ElfHeadbandItemMixin {
      * @author Tfar
      * @reason Fix memory leak
      */
-    @Overwrite
+    @Overwrite(remap = false)
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         consumer.accept(ClientHooks.ELF_HEADBAND);
     }

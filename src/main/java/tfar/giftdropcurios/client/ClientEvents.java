@@ -5,7 +5,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import tfar.giftdropcurios.*;
@@ -18,7 +17,11 @@ public class ClientEvents {
     @SubscribeEvent
     public static void clientSetup(final FMLClientSetupEvent evt) {
         CuriosRendererRegistry.register(GiftDropModItems.ELF_HEADBAND_HELMET.get(), () ->
-                new GiftDropCurioRenderer(() -> Models.elfHead, new ResourceLocation(GiftDropModItems.ELF_HEADBAND_HELMET.get().getArmorTexture(ItemStack.EMPTY, null,
+                new GiftDropCurioRenderer(() -> Models.elfHeadband, new ResourceLocation(GiftDropModItems.ELF_HEADBAND_HELMET.get().getArmorTexture(ItemStack.EMPTY, null,
+                        EquipmentSlot.HEAD, "layer1"))));
+
+        CuriosRendererRegistry.register(GiftDropModItems.FESTIVE_TOP_HAT_HELMET.get(), () ->
+                new GiftDropCurioRenderer(() -> Models.festiveTophat, new ResourceLocation(GiftDropModItems.FESTIVE_TOP_HAT_HELMET.get().getArmorTexture(ItemStack.EMPTY, null,
                         EquipmentSlot.HEAD, "layer1"))));
     }
 

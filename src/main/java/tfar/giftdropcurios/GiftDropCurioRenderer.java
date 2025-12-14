@@ -40,22 +40,12 @@ public class GiftDropCurioRenderer implements ICurioRenderer {
                                                                                     HumanoidModel<?>
             pModel,RenderLayerParent<T, M> renderLayerParent) {
         Item item = itemstack.getItem();
-        if (item instanceof ArmorItem armoritem) {
-            if (armoritem.getEquipmentSlot() == pSlot) {
-             //   renderLayerParent.getModel().copyPropertiesTo((EntityModel<T>) pModel);
-                boolean flag = false;
-                this.renderModel(pPoseStack, pBuffer, pPackedLight, armoritem, pModel, flag, 1.0F, 1.0F, 1.0F);
-
-                if (itemstack.hasFoil()) {
-                   // this.renderGlint(pPoseStack, pBuffer, pPackedLight, model);
-                }
-
+        M model1 = renderLayerParent.getModel();
+        ((HumanoidModel<T>)model1).copyPropertiesTo((HumanoidModel<T>) pModel);
+            VertexConsumer vertexconsumer = pBuffer.getBuffer(RenderType.armorCutoutNoCull(texture));
+            pModel.renderToBuffer(pPoseStack, vertexconsumer, pPackedLight, OverlayTexture.NO_OVERLAY, 1,1,1,1);
+            if (itemstack.hasFoil()) {
+               // this.renderGlint(pPoseStack, pBuffer, pPackedLight, model);
             }
-        }
-    }
-
-    private void renderModel(PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, ArmorItem pArmorItem, net.minecraft.client.model.Model pModel, boolean pWithGlint, float pRed, float pGreen, float pBlue) {
-        VertexConsumer vertexconsumer = pBuffer.getBuffer(RenderType.armorCutoutNoCull(texture));
-        pModel.renderToBuffer(pPoseStack, vertexconsumer, pPackedLight, OverlayTexture.NO_OVERLAY, pRed, pGreen, pBlue, 1.0F);
     }
 }

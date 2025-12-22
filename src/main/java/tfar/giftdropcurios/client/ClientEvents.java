@@ -23,6 +23,10 @@ public class ClientEvents {
         CuriosRendererRegistry.register(GiftDropModItems.FESTIVE_TOP_HAT_HELMET.get(), () ->
                 new GiftDropCurioRenderer(() -> Models.festiveTophat, new ResourceLocation(GiftDropModItems.FESTIVE_TOP_HAT_HELMET.get().getArmorTexture(ItemStack.EMPTY, null,
                         EquipmentSlot.HEAD, "layer1"))));
+
+        CuriosRendererRegistry.register(GiftDropModItems.REINDEER_ANTLERS_HELMET.get(), () ->
+                new GiftDropCurioRenderer(() -> Models.reindeerAntlers, new ResourceLocation(GiftDropModItems.REINDEER_ANTLERS_HELMET.get().getArmorTexture(ItemStack.EMPTY, null,
+                        EquipmentSlot.HEAD, "layer1"))));
     }
 
     @SubscribeEvent

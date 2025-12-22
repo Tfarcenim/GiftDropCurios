@@ -1,14 +1,20 @@
 package tfar.giftdropcurios;
 
+import net.mcreator.giftdrop.init.GiftDropModBlocks;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.data.loot.packs.VanillaBlockLoot;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.client.model.generators.ItemModelProvider;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.common.data.LanguageProvider;
@@ -16,6 +22,9 @@ import net.minecraftforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.CuriosDataProvider;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class Datagen {
@@ -29,8 +38,42 @@ public class Datagen {
         generator.addProvider(true, new ItemTagP(output, lookupProvider, blockTagP.contentsGetter(), existingFileHelper));
         generator.addProvider(true, new ModCuriosDataProvider(event));
         generator.addProvider(true, new Lang(output));
-        generator.addProvider(true,new ItemModels(output,existingFileHelper));
+        //generator.addProvider(true,ModLootTableProvider.create(output));
     }
+
+    public static class ModLootTableProvider extends LootTableProvider {
+
+
+        public ModLootTableProvider(PackOutput output, Set<ResourceLocation> requiredTables, List<SubProviderEntry> subProviders) {
+            super(output, requiredTables, subProviders);
+        }
+
+        @Override
+        protected void validate(Map<ResourceLocation, LootTable> map, ValidationContext validationcontext) {
+
+        }
+
+        public static LootTableProvider create(PackOutput output) {
+            return new ModLootTableProvider(output, BuiltInLootTables.all(), List.of(
+                    new LootTableProvider.SubProviderEntry(ModBlockLoot::new, LootContextParamSets.BLOCK)));
+        }
+
+
+        static class ModBlockLoot extends VanillaBlockLoot {
+
+
+            @Override
+            protected void generate() {
+                dropOther(GiftDropModBlocks.GREEN_RED_FESTIVE_GIFT.get(), Items.DIAMOND);
+            }
+
+            @Override
+            protected Iterable<Block> getKnownBlocks() {
+                return List.of(GiftDropModBlocks.GREEN_RED_FESTIVE_GIFT.get());
+            }
+        }
+    }
+
 
     static class ItemTagP extends ItemTagsProvider {
         public ItemTagP(PackOutput p_275343_, CompletableFuture<HolderLookup.Provider> p_275729_, CompletableFuture<TagLookup<Block>> p_275322_, @Nullable ExistingFileHelper existingFileHelper) {
@@ -54,31 +97,6 @@ public class Datagen {
         }
     }
 
-    static class ItemModels extends ItemModelProvider{
-
-        public ItemModels(PackOutput output, ExistingFileHelper existingFileHelper) {
-            super(output, GiftDropCurios.MODID, existingFileHelper);
-        }
-
-        @Override
-        protected void registerModels() {
-        }
-
-        protected String name(Item item) {
-            return BuiltInRegistries.ITEM.getKey(item).getPath();
-        }
-
-        private void generatedItem(Item item, ResourceLocation texture) {
-            String path = name(item);
-            singleTexture(path, mcLoc("item/generated"),
-                    "layer0", texture);
-        }
-
-        private void generatedItem(Item item) {
-            generatedItem(item, modLoc("item/" + name(item)));
-        }
-
-    }
 
     static class Lang extends LanguageProvider {
         public Lang(PackOutput output) {

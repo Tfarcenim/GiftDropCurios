@@ -67,3 +67,10 @@ mandatory = true
 versionRange = "[5.0.0,)"
 ordering = "BEFORE"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "gift_drop"
+mandatory = true
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"

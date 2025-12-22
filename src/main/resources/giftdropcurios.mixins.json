@@ -6,6 +6,7 @@
   "refmap": "cakescosmeticscurios.refmap.json",
   "mixins": [
     "ElfHeadbandItemMixin",
+    "FestiveGiftBrokenProcedureMixin",
     "FestiveTophatItemMixin",
     "ReindeerAntlersItemMixin"
   ],
